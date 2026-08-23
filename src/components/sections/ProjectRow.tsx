@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { m } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import type { Project } from "@/data/projects";
@@ -31,41 +32,62 @@ export function ProjectRow({ project, index }: { project: Project; index: number
       >
         <Parallax offset={40}>
           <div className="card-lift group relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-bg-elevated">
-            {/* accent wash */}
-            <div
-              className="absolute inset-0 opacity-40 transition-opacity duration-500 group-hover:opacity-60"
-              style={{
-                background: `radial-gradient(120% 120% at 20% 0%, ${project.accent}33, transparent 55%)`,
-              }}
-            />
-            {/* faint grid */}
-            <div
-              className="absolute inset-0 opacity-[0.15]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(var(--color-border-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-strong) 1px, transparent 1px)",
-                backgroundSize: "44px 44px",
-              }}
-            />
-            {/* window chrome + oversized index */}
-            <div className="relative flex h-full flex-col p-6">
-              <div className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-                <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-                <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-              </div>
-              <div className="mt-auto">
-                <span
-                  className="block font-mono text-[5rem] font-bold leading-none tracking-tighter opacity-90"
-                  style={{ color: project.accent }}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="mt-2 block text-lg font-medium text-fg">
-                  {project.title}
-                </span>
-              </div>
-            </div>
+            {project.image ? (
+              <>
+                {/* Screenshot */}
+                <Image
+                  src={project.image}
+                  alt={`${project.title} — screenshot`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                {/* subtle accent tint + inner hairline to tie into the theme */}
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{
+                    background: `radial-gradient(120% 120% at 20% 0%, ${project.accent}22, transparent 55%)`,
+                  }}
+                />
+                <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5" />
+              </>
+            ) : (
+              <>
+                {/* Abstract plate fallback (no screenshot supplied) */}
+                <div
+                  className="absolute inset-0 opacity-40 transition-opacity duration-500 group-hover:opacity-60"
+                  style={{
+                    background: `radial-gradient(120% 120% at 20% 0%, ${project.accent}33, transparent 55%)`,
+                  }}
+                />
+                <div
+                  className="absolute inset-0 opacity-[0.15]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(var(--color-border-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-strong) 1px, transparent 1px)",
+                    backgroundSize: "44px 44px",
+                  }}
+                />
+                <div className="relative flex h-full flex-col p-6">
+                  <div className="flex gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
+                  </div>
+                  <div className="mt-auto">
+                    <span
+                      className="block font-mono text-[5rem] font-bold leading-none tracking-tighter opacity-90"
+                      style={{ color: project.accent }}
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="mt-2 block text-lg font-medium text-fg">
+                      {project.title}
+                    </span>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </Parallax>
       </m.div>

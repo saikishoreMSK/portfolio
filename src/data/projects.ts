@@ -6,6 +6,7 @@ export type Project = {
   featured: boolean;
   order: number;
   accent: string; // per-project tint (hsl/hex)
+  image?: string; // optional screenshot in /public (e.g. "/projects/zentlify.png")
   tagline: string; // one-line result-forward summary
   objective: string;
   problem: string;
@@ -25,6 +26,7 @@ export const projects: Project[] = [
     slug: "zentlify",
     title: "Zentlify",
     role: "Co-Founder · Full-Stack",
+    image:"/assets/Zentlify.png",
     year: "2024",
     featured: true,
     order: 1,
@@ -49,6 +51,7 @@ export const projects: Project[] = [
     slug: "the-12-week-year",
     title: "The 12 Week Year",
     role: "Full-Stack",
+    image:"/assets/The12weekyear2.png",
     year: "2025",
     featured: true,
     order: 2,
@@ -112,6 +115,7 @@ export const projects: Project[] = [
     slug: "realtime-code-editor",
     title: "Realtime Collaborative Code Editor",
     role: "Full-Stack",
+    image:"/assets/RealTimeEditor.png",
     year: "2024",
     featured: true,
     order: 4,
@@ -136,6 +140,7 @@ export const projects: Project[] = [
     slug: "smart-leave-management",
     title: "Smart Leave Management System",
     role: "Full-Stack",
+    image:"/assets/SLMS.png",
     year: "2025",
     featured: true,
     order: 5,
@@ -167,6 +172,7 @@ export const projects: Project[] = [
     slug: "its-showtime",
     title: "It's Showtime",
     role: "Frontend · Creative",
+    image:"/assets/ItsShowTime.png",
     year: "2023",
     featured: true,
     order: 6,
@@ -191,6 +197,7 @@ export const projects: Project[] = [
     slug: "rest-countries",
     title: "REST Countries API",
     role: "Frontend",
+    image:"/assets/CountriesExplorer.png",
     year: "2023",
     featured: false,
     order: 7,

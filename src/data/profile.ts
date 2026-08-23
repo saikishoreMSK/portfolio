@@ -1,4 +1,4 @@
-export const SITE_URL = "https://saikishore.vercel.app";
+export const SITE_URL = "https://portfolio-pi-ebon-u6043tbj1y.vercel.app";
 
 export const profile = {
   name: "Saikishore Manthri",
@@ -43,11 +43,11 @@ export const profile = {
   stats: [
     { value: "₹30k+", label: "Revenue shipped as founder" },
     { value: "66+", label: "Unit tests written for production code" },
-    { value: "300+", label: "DSA problems solved" },
+    { value: "500+", label: "DSA problems solved" },
   ],
 
   beyondCode: [
-    "Solved 300+ data-structure & algorithm problems on LeetCode.",
+    "Solved 500+ data-structure & algorithm problems on LeetCode.",
     "75 WPM typist — 2nd prize in a speed-typing competition.",
   ],
 
